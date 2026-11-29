@@ -2,8 +2,9 @@
    this file is the page layout, the loud opening screen and the wave that quiets it. */
 
 html { background: var(--backdrop); scroll-behavior: smooth; }
+html.loud { background: #1b0f12; overscroll-behavior: none; }
 body { margin: 0; }
-.cd-stage.site { overflow: visible; overflow-x: clip; min-height: 100vh; }
+.cd-stage.site { overflow: visible; overflow-x: clip; }
 .site a { color: inherit; text-decoration: none; }
 .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); box-sizing: border-box; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -37,13 +38,15 @@ body { margin: 0; }
 }
 @media (max-width: 699px) { .quiet .mid { flex-direction: column; justify-content: flex-start; gap: 32px; } }
 
-/* with scripting, the page opens loud and the quiet screen waits underneath */
-.js .noise { display: flex; flex-direction: column; position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #1b0f12; color: #fff4ee; transition: background-color .35s; }
+/* with scripting, the page opens as one loud screen, exactly the height of the window.
+   The rest of the site only exists once the noise has been turned down (.open), so there is nothing to scroll to. */
+.js .noise { display: flex; flex-direction: column; position: relative; height: 100vh; height: 100dvh; overflow: hidden auto; background: #1b0f12; color: #fff4ee; transition: background-color .35s; }
+.js #hero:not(.open) ~ main, .js #hero:not(.open) ~ footer { display: none; }
 .js .hero:not(.calm) .quiet { position: absolute; top: 0; left: 0; width: 100%; min-height: 100%; z-index: 3; visibility: hidden; }
-.js .hero.waving .quiet { visibility: visible; }
-.js .hero.waving .noise { pointer-events: none; }
+.js .hero.waving .quiet { visibility: visible; will-change: clip-path; contain: paint; }
+.js .hero.waving .noise { pointer-events: none; overflow: hidden; }
 .js .hero.calm .noise { display: none; }
-.hero.waving .quiet .cd-glass, .hero.waving .quiet .cd-glass--raised { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.js .hero:not(.open) .quiet .cd-glass { -webkit-backdrop-filter: none; backdrop-filter: none; } /* no live blur while things move */
 .noise > .wrap { position: relative; z-index: 2; }
 .site .noise .bar .cd-btn { background: rgba(255, 244, 238, .1); border: 1px solid rgba(255, 244, 238, .45); color: #fff4ee; box-shadow: none; }
 .noise .mid { pointer-events: none; }
@@ -77,10 +80,11 @@ body { margin: 0; }
 }
 
 /* the noise itself */
-.pile { position: absolute; inset: 0; z-index: 1; }
+.pile { position: absolute; inset: 0; z-index: 1; overflow: hidden; contain: strict; }
 .pop { position: absolute; width: 300px; border-radius: 18px; background: #fdfbfb; color: #17090b; box-shadow: 0 16px 36px rgba(0, 0, 0, .55); font: 500 13px/18px var(--font-text); rotate: var(--r); cursor: pointer; user-select: none; animation: pop .4s var(--ease-settle) var(--d, 0s) both; }
 @keyframes pop { from { opacity: 0; scale: .5; } }
-.waving .pop { animation: none; }
+.waving .pop { animation: none; box-shadow: none; }
+[data-tier="low"] .pop { box-shadow: none; }
 .pop b { display: block; font-size: 14px; }
 .pop .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--c); display: grid; place-items: center; color: #fff; font: 800 17px/1 var(--font-display); }
 .pop em { position: absolute; top: -9px; right: -9px; min-width: 26px; height: 26px; padding: 0 4px; box-sizing: border-box; border-radius: 99px; background: #e0291a; color: #fff; box-shadow: 0 0 0 2px #fff; font: 700 12px/26px var(--font-text); font-style: normal; text-align: center; }
@@ -106,6 +110,26 @@ body { margin: 0; }
 .tick .bub { scale: 1.14; }
 .tick .alerts i { opacity: .2; }
 .fx { position: absolute; top: 0; left: 0; z-index: 6; pointer-events: none; }
+/* the wave front: one soft ring, drawn once and then only scaled */
+.ring { position: absolute; z-index: 5; width: 600px; height: 600px; border-radius: 50%; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, transparent 90%, rgba(169, 217, 143, .3) 94%, rgba(234, 223, 140, .65) 97%, rgba(255, 255, 255, .95) 99%, transparent 100%); }
+
+/* ---- the loud screen must fit any window, because it cannot be scrolled ---- */
+.noise .bar { flex: none; padding-top: clamp(8px, 2vh, 18px); }
+.noise .mid { padding-top: 8px; padding-bottom: clamp(12px, 4vh, 56px); }
+.noise h1 { font-size: clamp(34px, min(8.6vw, 13vh), 128px); }
+.noise .copy > p { margin: clamp(10px, 2.4vh, 22px) 0 clamp(14px, 3vh, 28px); }
+.noise .copy > p.alerts { margin: 0 0 clamp(8px, 2vh, 18px); }
+.noise .spot { margin-top: 4px; }
+.site .noise .switch { min-height: clamp(64px, 11vh, 88px); }
+@media (max-width: 899px) { .noise .spot { margin-bottom: clamp(44px, 7vh, 64px); } }
+@media (max-height: 700px) { .noise .copy > p.hint { display: none; } }
+@media (max-height: 540px) {
+  .noise .copy > p:not(.alerts):not(.hint) { display: none; }
+  .noise .tap { display: none; }
+  .noise .spot { margin: 16px 0 0; }
+}
+@media (max-height: 420px) { .noise .copy > p.alerts { display: none; } .noise h1 { max-width: none; } }
 
 /* ---------------- the app's Today screen ---------------- */
 .phone { --s: 1; zoom: var(--s); width: 340px; height: 696px; border-radius: 50px; padding: 9px; box-sizing: border-box; background: #14181f; box-shadow: 0 40px 70px -28px rgba(20, 24, 31, .45), 0 0 0 1px var(--glass-edge); text-align: left; }
