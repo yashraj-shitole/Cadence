@@ -1,384 +1,261 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-palette="meadow" data-motion="standard" data-glass="frosted" data-backdrop="glow" data-perf="balanced" data-3d="off">
+<html lang="en" data-theme="light" data-palette="meadow">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cadence: habits, tasks and notes that keep a steady beat</title>
-<meta name="description" content="Cadence is a calm Android app that keeps your daily habits, to-dos and notes in one place, and shows the one thing to do next.">
-<meta name="theme-color" content="#f4f4f1">
+<meta name="description" content="Cadence is a calm Android app that keeps your daily habits, to-dos and notes in one place, and shows the one thing to do next. No account, no tracking, works offline.">
+<meta property="og:title" content="Cadence: one quiet thing at a time">
+<meta property="og:description" content="A calm Android app for habits, tasks and notes. No account, no tracking, works offline.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1b0f12">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@500..700&family=Geist:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/cadence.css">
-<link rel="stylesheet" href="assets/landing.css">
-<link rel="stylesheet" href="assets/liquid.css">
+<link rel="stylesheet" href="assets/site.css">
 <script>
-/* Apply saved look before first paint so the page never flashes the wrong theme. */
+/* Before first paint: the system theme, and whether the loud opening can run. */
 (function () {
-  var d = document.documentElement, s = {};
-  try { s = JSON.parse(localStorage.getItem('cadence-landing') || '{}'); } catch (e) {}
-  var dark = s.theme === 'dark' || ((s.theme || 'system') === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  var hc = s.contrast === 'high' || matchMedia('(prefers-contrast: more)').matches;
-  d.dataset.theme = (hc ? 'hc-' : '') + (dark ? 'dark' : 'light');
-  if (s.palette) d.dataset.palette = s.palette;
+  var d = document.documentElement;
+  var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  d.dataset.theme = (matchMedia('(prefers-contrast: more)').matches ? 'hc-' : '') + (dark ? 'dark' : 'light');
   d.classList.add('js');
 })();
 </script>
+<script src="assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
-<!-- Every "Download" button opens the latest GitHub release page (data-store-url). -->
-<div class="bg" aria-hidden="true"><i class="bg__light"></i><i class="bg__light"></i><i class="bg__light"></i><i class="bg__light"></i></div>
-<canvas id="gl" aria-hidden="true"></canvas>
-
-<div class="cd-stage page" id="page" data-store-url="https://github.com/yashraj-shitole/Cadence/releases/latest">
+<div class="cd-stage site" id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="nav__bar cd-glass cd-glass--raised">
-    <a class="logo" href="#top" aria-label="Cadence, back to top"><img class="logo__mark" src="assets/icon.svg" width="32" height="32" alt=""><span>Cadence</span></a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#principles">Why</a>
-      <a href="#screens">Screens</a>
-      <a href="#streaks">Streaks</a>
-      <a href="#feel">Feel</a>
-      <a href="#extras">Details</a>
-      <a href="#privacy">Privacy</a>
-    </nav>
-    <div class="nav__actions">
-      <button class="perfpill" id="perfPill" type="button" aria-haspopup="dialog" aria-controls="look" title="Performance mode"><i class="perfpill__dot" aria-hidden="true"></i><span id="perfPillText">Auto</span></button>
-      <button class="cd-iconbtn cd-press" id="lookBtn" type="button" aria-haspopup="dialog" aria-controls="look" aria-label="Look and performance"><i data-icon="sliders"></i></button>
-      <a class="cd-btn cd-btn--primary cd-press nav__cta" href="#get" data-get>Download</a>
-    </div>
-  </div>
+<!-- every Download link opens the latest GitHub release -->
+<header class="dock cd-glass cd-glass--raised" id="dock" inert>
+  <a class="brand" href="#top"><img src="assets/icon.svg" width="30" height="30" alt="">Cadence</a>
+  <a class="cd-btn cd-btn--primary cd-press" href="https://github.com/yashraj-shitole/Cadence/releases/latest" target="_blank" rel="noopener">Download</a>
 </header>
 
-<main id="main">
+<!-- ================= HERO: loud, then quiet ================= -->
+<div class="hero" id="hero">
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="cd-eyebrow rv">Habits, tasks and notes</p>
-      <h1 class="hero__title rv" style="--i:1">Keep a steady <span class="hero__beat">beat<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 40 3, 70 12, 100 7 S 165 4, 197 8"/></svg></span>.</h1>
-      <p class="hero__lede rv" style="--i:2">Cadence is a calm Android app that keeps your day in one place. Open it and you know two things within two seconds: the one thing to do now, and how the day is going.</p>
-      <div class="hero__cta rv" style="--i:3">
-        <a class="cd-btn cd-btn--primary cd-press" href="#get" data-get>Download Cadence</a>
-        <a class="cd-btn cd-btn--glass cd-press" href="#screens">See every screen</a>
-      </div>
-      <p class="hero__meta rv" style="--i:3" data-version hidden></p>
-      <ul class="hero__facts rv" style="--i:4">
-        <li><i data-icon="user-off" data-sm></i>No account</li>
-        <li><i data-icon="wifi-off" data-sm></i>Works offline</li>
-      </ul>
-      <figure class="quote quote--inline rv" style="--i:5">
-        <blockquote>You only ever need to do the next beat.</blockquote>
-      </figure>
+  <!-- the noise: only with scripting -->
+  <div class="noise" id="noise">
+    <div class="wrap bar">
+      <span class="brand"><img src="assets/icon.svg" width="30" height="30" alt="">Cadence</span>
+      <a class="cd-btn cd-press" href="https://github.com/yashraj-shitole/Cadence/releases/latest" target="_blank" rel="noopener">Download</a>
     </div>
-    <div class="hero__visual rv" style="--i:2">
-      <div class="tilt" data-tilt>
-        <div class="phone" data-stage="hero" id="heroPhone" data-screen="today"></div>
+    <div class="pile" id="pile" aria-hidden="true"></div>
+    <div class="mid">
+      <div class="copy">
+        <p class="alerts" aria-hidden="true"><i></i><span><span id="unread">0</span> unread alerts and counting</span></p>
+        <h1>Your phone is loud enough.</h1>
+        <p>Red badges. Broken streaks. Alerts about alerts. A habit app should not be one more thing shouting at you.</p>
+        <div class="spot">
+          <button type="button" class="switch" id="hush"><i></i>Turn it down</button>
+          <span class="tap" aria-hidden="true">Tap to make it stop<svg viewBox="0 0 76 44"><path d="M66 4C62 28 40 36 8 30M20 20 7 30l14 9"/></svg></span>
+        </div>
+        <p class="hint">Or try closing them one by one.</p>
       </div>
-      <p class="hint"><i data-icon="pointer" data-sm></i>This is live. Tap a check, or press Mark done.</p>
     </div>
   </div>
-  <a class="scrollcue" href="#principles" aria-label="Scroll to why Cadence"><i data-icon="chevron-down"></i></a>
-</section>
 
-<!-- ================= PRINCIPLES ================= -->
-<section class="sec" id="principles">
-  <div class="wrap">
-    <header class="sec__head">
-      <p class="cd-eyebrow rv">Why Cadence</p>
-      <h2 class="sec__title rv" style="--i:1">Progress, without the pressure.</h2>
-      <p class="sec__lede rv" style="--i:2">Everything due today is a beat: a habit to log or a task to finish. Six rules keep the app quiet enough to use every day.</p>
-    </header>
-
-    <div class="bento">
-      <article class="card cd-glass rv" data-spot style="--i:0">
-        <div class="card__n">1</div>
-        <h3>One next action</h3>
-        <p>Today names a single beat. It is never a list.</p>
-        <div class="demo demo--next cd-glass cd-glass--raised" id="demoNext">
-          <div class="cd-eyebrow">Next up</div>
-          <div class="demo__swap"><h4 id="demoNextTitle">Read 10 pages</h4><p id="demoNextLine">After chai, on the balcony · Minimum: 1 page</p></div>
-          <div class="cd-nextup__actions"><button class="cd-btn cd-btn--primary cd-press" id="demoNextDone" type="button">Mark done</button><button class="cd-btn cd-btn--glass cd-press" id="demoNextLater" type="button">Later</button></div>
+  <!-- the quiet: what the wave uncovers -->
+  <div class="quiet" id="quiet">
+    <div class="glows" aria-hidden="true"></div>
+    <div class="wrap bar">
+      <span class="brand"><img src="assets/icon.svg" width="30" height="30" alt="">Cadence</span>
+      <a class="cd-btn cd-btn--glass cd-press" href="https://github.com/yashraj-shitole/Cadence/releases/latest" target="_blank" rel="noopener">Download</a>
+    </div>
+    <div class="mid">
+      <div class="copy">
+        <h2>One quiet thing at a time.</h2>
+        <p>Cadence is a calm Android app for habits, tasks and notes. It names the next beat, sends one reminder a day, and leaves you alone.</p>
+        <div class="cta">
+          <a class="cd-btn cd-btn--primary cd-press big" id="get-hero" href="https://github.com/yashraj-shitole/Cadence/releases/latest" target="_blank" rel="noopener">Download for Android</a>
+          <button type="button" class="cd-btn cd-btn--glass cd-press big" id="loud">Show the noise again</button>
         </div>
-      </article>
-
-      <article class="card cd-glass rv" data-spot style="--i:1">
-        <div class="card__n">2</div>
-        <h3>Progress without pressure</h3>
-        <p>A missed day is a small grey dot. Never red, never an X, never a notification.</p>
-        <div class="demo demo--week">
-          <div class="weekbig" role="img" aria-label="Last 7 days: done, minimum, done, rest day, missed, done, today">
-            <span><i class="cd-dot cd-dot--done"></i><b>M</b></span><span><i class="cd-dot cd-dot--min"></i><b>T</b></span><span><i class="cd-dot cd-dot--done"></i><b>W</b></span><span><i class="cd-dot cd-dot--rest"></i><b>T</b></span><span><i class="cd-dot cd-dot--miss"></i><b>F</b></span><span><i class="cd-dot cd-dot--done"></i><b>S</b></span><span><i class="cd-dot cd-dot--today"></i><b>S</b></span>
+        <p class="meta">Free · No account · Works offline · Android 12 or newer</p>
+      </div>
+      <div class="today" role="img" aria-label="The Today screen: 4 of 8 beats done, next up Read 10 pages">
+        <div class="phone" aria-hidden="true"><div class="screen">
+          <i class="cam"></i>
+          <span class="date">Tue 10 Nov</span><span class="title">Today</span>
+          <div class="cd-progress"><b>4/8<small>beats done</small></b><span>4 to go</span></div>
+          <div class="cd-beats"><i class="cd-beat is-done"></i><i class="cd-beat is-done"></i><i class="cd-beat is-done"></i><i class="cd-beat is-done"></i><i class="cd-beat"></i><i class="cd-beat"></i><i class="cd-beat"></i><i class="cd-beat"></i></div>
+          <div class="cd-nextup cd-glass cd-glass--raised"><div class="cd-eyebrow">Next up</div><h3>Read 10 pages</h3><p>Minimum: 1 page</p><div class="cd-nextup__actions"><span class="cd-btn cd-btn--primary">Mark done</span><span class="cd-btn cd-btn--glass">Later</span></div></div>
+          <div class="cd-section">Habits <span>2 of 5</span></div>
+          <div class="cd-list">
+            <div class="cd-row cd-glass is-done"><span class="cd-check"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span><div class="cd-row__body"><div class="cd-row__title">Stretch</div><div class="cd-row__sub">Before work</div></div><div class="cd-row__side"><span class="cd-week"><i class="cd-dot cd-dot--done"></i><i class="cd-dot cd-dot--done"></i><i class="cd-dot cd-dot--rest"></i><i class="cd-dot cd-dot--done"></i><i class="cd-dot cd-dot--today"></i></span></div></div>
+            <div class="cd-row cd-glass"><span class="cd-check"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i></span><div class="cd-row__body"><div class="cd-row__title">Evening walk</div><div class="cd-row__sub">After dinner</div></div><div class="cd-row__side"><span class="cd-week"><i class="cd-dot cd-dot--done"></i><i class="cd-dot cd-dot--min"></i><i class="cd-dot cd-dot--rest"></i><i class="cd-dot cd-dot--done"></i><i class="cd-dot cd-dot--today"></i></span></div></div>
           </div>
-          <div class="cd-legend"><span><i class="cd-dot cd-dot--done"></i>Done</span><span><i class="cd-dot cd-dot--min"></i>Minimum</span><span><i class="cd-dot cd-dot--rest"></i>Rest</span><span><i class="cd-dot cd-dot--miss"></i>Missed</span></div>
-        </div>
-      </article>
-
-      <article class="card cd-glass rv" data-spot style="--i:2">
-        <div class="card__n">3</div>
-        <h3>Capture in one tap</h3>
-        <p>One sheet, keyboard up. A title alone is a complete entry.</p>
-        <form class="demo demo--add" id="demoAdd" autocomplete="off">
-          <label class="cd-field"><input id="demoAddInput" placeholder="What needs doing?" aria-label="Task title" maxlength="40"></label>
-          <button class="cd-btn cd-btn--primary cd-press" type="submit">Add task</button>
-          <div class="cd-list" id="demoAddList" aria-live="polite"></div>
-        </form>
-      </article>
-
-      <article class="card cd-glass rv" data-spot style="--i:3">
-        <div class="card__n">4</div>
-        <h3>Undo instead of confirm</h3>
-        <p>Completing and deleting are instant, and reversible for five seconds. No dialogs in the way.</p>
-        <div class="demo demo--undo" id="demoUndo">
-          <div class="cd-row cd-glass" id="demoUndoRow"><div class="cd-row__body"><div class="cd-row__title">Dal recipe from Aai</div><div class="cd-row__sub">Note · Home</div></div><button class="cd-btn cd-btn--danger cd-press" type="button" id="demoUndoBtn">Delete note</button></div>
-          <div class="demo__toast" id="demoUndoToast" aria-live="polite"></div>
-        </div>
-      </article>
-
-      <article class="card cd-glass rv" data-spot style="--i:4">
-        <div class="card__n">5</div>
-        <h3>Calm by default</h3>
-        <p>Nothing blinks, bounces for attention, or badges.</p>
-        <ul class="ones">
-          <li><b>1</b><span>accent colour</span></li>
-          <li><b>1</b><span>number on Today</span></li>
-          <li><b>1</b><span>daily reminder</span></li>
-        </ul>
-      </article>
-
-      <article class="card cd-glass rv" data-spot style="--i:5">
-        <div class="card__n">6</div>
-        <h3>You set the feel</h3>
-        <p>Motion and haptics each have four levels. Your system's reduce motion, transparency and contrast settings always win.</p>
-        <a class="cd-btn cd-btn--glass cd-press" href="#feel">Try the controls<i data-icon="arrow-right" data-sm></i></a>
-      </article>
-    </div>
-
-    <figure class="quote rv">
-      <blockquote>Small steps, taken daily, are the whole trick.</blockquote>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= SCREENS TOUR ================= -->
-<section class="sec" id="screens">
-  <div class="wrap">
-    <header class="sec__head">
-      <p class="cd-eyebrow rv">Eight screens and one sheet</p>
-      <h2 class="sec__title rv" style="--i:1">Every screen has one job.</h2>
-      <p class="sec__lede rv" style="--i:2">Pick a screen. The phone is live, so tap around inside it: check things off, filter, search, type, change the palette.</p>
-    </header>
-
-    <div class="tour rv">
-      <div class="tour__tabs" role="tablist" aria-label="Screens" id="tourTabs"></div>
-      <div class="tour__phone">
-        <div class="tilt" data-tilt>
-          <div class="phone" data-stage="tour" id="tourPhone"></div>
-        </div>
-        <div class="tour__step">
-          <button class="cd-iconbtn cd-glass cd-press" type="button" id="tourPrev" aria-label="Previous screen"><i data-icon="chevron-left"></i></button>
-          <span id="tourCount" class="tour__count">1 / 8</span>
-          <button class="cd-iconbtn cd-glass cd-press" type="button" id="tourNext" aria-label="Next screen"><i data-icon="chevron-right"></i></button>
-        </div>
-      </div>
-      <div class="tour__info" id="tourInfo" role="tabpanel" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= STREAKS ================= -->
-<section class="sec" id="streaks">
-  <div class="wrap split">
-    <div class="split__copy">
-      <p class="cd-eyebrow rv">Forgiving streaks</p>
-      <h2 class="sec__title rv" style="--i:1">A rest day keeps the streak.</h2>
-      <p class="sec__lede rv" style="--i:2">Streaks in Cadence count the days you kept, not the days you were perfect. Tap any day in the grid to change it and watch the numbers follow the same rules as the app.</p>
-      <ul class="rules rv" style="--i:3">
-        <li><i class="cd-dot cd-dot--done"></i><div><b>Done</b> adds a day.</div></li>
-        <li><i class="cd-dot cd-dot--min"></i><div><b>Minimum</b> counts in full. One page is still reading.</div></li>
-        <li><i class="cd-dot cd-dot--rest"></i><div><b>Rest</b> keeps the streak without adding to it.</div></li>
-        <li><i class="cd-dot cd-dot--miss"></i><div><b>Missed</b> is the only thing that ends a streak, and it stays a quiet grey dot.</div></li>
-      </ul>
-      <figure class="quote quote--inline rv" style="--i:4">
-        <blockquote>A missed day is a pause, not a verdict.</blockquote>
-      </figure>
-    </div>
-
-    <div class="split__visual rv" style="--i:2">
-      <div class="streakcard">
-        <div class="streakcard__top cd-glass cd-glass--raised">
-          <div><div class="cd-eyebrow">Read 10 pages</div><div class="cd-stat"><b id="streakN">12</b><span class="cd-row__title">day streak</span></div></div>
-          <div class="streakcard__active"><div class="cd-row__title" id="streakActive">19 of 21</div><div class="cd-row__sub">active days</div></div>
-        </div>
-        <div class="sgridwrap"><div class="sgrid__head" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-        <div class="sgrid" id="sgrid" data-stage="streak" role="group" aria-label="Five weeks of Read 10 pages. Tap a day to change it."></div></div>
-        <div class="streakcard__bottom cd-glass"><div class="cd-legend"><span><i class="cd-dot cd-dot--done"></i>Done</span><span><i class="cd-dot cd-dot--min"></i>Minimum</span><span><i class="cd-dot cd-dot--rest"></i>Rest</span><span><i class="cd-dot cd-dot--miss"></i>Missed</span></div>
-        <div class="streakcard__foot">
-          <p id="streakSay" aria-live="polite">12 days kept in a row. Today is still open.</p>
-          <button class="cd-btn cd-btn--quiet cd-press" type="button" id="streakReset"><i data-icon="undo" data-sm></i>Reset</button>
+          <div class="tabs"><div class="cd-tabbar cd-glass cd-glass--raised"><span class="t">Today</span><span class="t">Habits</span><span class="cd-add"><svg class="cd-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></span><span class="t">Tasks</span><span class="t">Notes</span></div></div>
         </div></div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ================= FEEL + PERFORMANCE ================= -->
-<section class="sec" id="feel">
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <p class="sr" id="status" role="status"></p>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= WHAT IT WILL NOT DO ================= -->
+<section class="sec never" aria-labelledby="h-never">
   <div class="wrap">
-    <header class="sec__head">
-      <p class="cd-eyebrow rv">You set the feel</p>
-      <h2 class="sec__title rv" style="--i:1">Calm is a setting, and it is yours.</h2>
-      <p class="sec__lede rv" style="--i:2">These are the app's own controls, wired to this page. Move them and everything you see follows: the colours, the glass, the motion and the 3D.</p>
-    </header>
-
-    <div class="feel">
-      <div class="feel__panel cd-glass cd-group rv">
-        <div class="cd-setting--stack">
-          <div class="cd-setting__title">Motion</div>
-          <div class="cd-level" id="lvMotion" data-v="2">
-            <div class="cd-level__track"><i class="cd-level__fill"></i><div class="cd-level__stops"><i></i><i></i><i></i><i></i></div><i class="cd-level__thumb"></i><input type="range" min="0" max="3" step="1" value="2" aria-label="Motion level"></div>
-            <div class="cd-level__labels"><span>Off</span><span>Subtle</span><span>Standard</span><span>Expressive</span></div>
-          </div>
-          <div class="cd-setting__sub" id="lvMotionNote">Multiplies travel and overshoot everywhere on this page.</div>
-        </div>
-        <div class="cd-setting--stack">
-          <div class="cd-setting__title">Haptics</div>
-          <div class="cd-level" id="lvHaptics" data-v="2">
-            <div class="cd-level__track"><i class="cd-level__fill"></i><div class="cd-level__stops"><i></i><i></i><i></i><i></i></div><i class="cd-level__thumb"></i><input type="range" min="0" max="3" step="1" value="2" aria-label="Haptics level"></div>
-            <div class="cd-level__labels"><span>Off</span><span>Soft</span><span>Balanced</span><span>Firm</span></div>
-          </div>
-          <div class="cd-setting__sub" id="lvHapticsNote">On an Android phone this page vibrates like the app does.</div>
-        </div>
-        <div class="cd-setting--stack">
-          <div class="cd-setting__title">Colour palette</div>
-          <div class="cd-palettes" data-palettes></div>
-        </div>
-        <div class="cd-setting--stack">
-          <div class="cd-setting__title">Theme</div>
-          <div class="cd-seg" data-seg="theme" data-n="3" data-i="2"><i class="cd-seg__thumb"></i><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button><button type="button" data-v="system">System</button></div>
-        </div>
-      </div>
-
-      <div class="feel__side">
-        <div class="feel__stage rv" data-stage="feel" aria-hidden="true"></div>
-        <div class="feel__try cd-glass cd-glass--raised rv">
-          <div class="cd-eyebrow">Try it here</div>
-          <div class="cd-list" id="feelTry"></div>
-          <p class="cd-setting__sub">Check and uncheck these with different Motion levels to feel the difference.</p>
-        </div>
-      </div>
-    </div>
-
-    <figure class="quote rv">
-      <blockquote>Calm is a setting. You set it.</blockquote>
-    </figure>
+    <p class="eyebrow">Quiet on purpose</p>
+    <h2 id="h-never">What Cadence will not do.</h2>
+    <ul>
+      <li><s>Red crosses</s><span>A missed day is a small grey dot.</span></li>
+      <li><s>Streak shame</s><span>Rest days and small versions keep the count.</span></li>
+      <li><s>Badges</s><span>Nothing blinks, bounces or piles up.</span></li>
+      <li><s>Accounts</s><span>No sign-in, no tracking, no server of ours.</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ================= DETAILS ================= -->
-<section class="sec" id="extras">
+<!-- ================= WHAT IT DOES INSTEAD ================= -->
+<section class="sec" aria-labelledby="h-does">
+  <i class="cd-glow cd-glow--1" style="right:0;top:18%"></i>
+  <i class="cd-glow cd-glow--2" style="left:0;bottom:4%"></i>
   <div class="wrap">
-    <header class="sec__head">
-      <p class="cd-eyebrow rv">The finer points</p>
-      <h2 class="sec__title rv" style="--i:1">Made to feel like glass, and to keep out of the way.</h2>
-      <p class="sec__lede rv" style="--i:2">The newest version adds a liquid-glass look, a background that flows, your own photo behind it all, and a safe way back after a reinstall.</p>
-    </header>
-    <div class="facts">
-      <article class="fact cd-glass rv" data-spot style="--i:0"><i data-icon="sliders"></i><h3>Glass that bends light</h3><p>Cards, bars and controls bend what is behind them at the edges, catch a light that follows how you hold the phone, and glow from under your finger.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:1"><i data-icon="sun"></i><h3>A background that flows</h3><p>A soft gradient, different on every launch, drifts to a new arrangement as you move between pages. Nothing moves while you rest.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:2"><i data-icon="eye"></i><h3>Your own background</h3><p>Pick a photo from your phone. Cadence keeps a copy inside the app and keeps the text readable over any picture.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:3"><i data-icon="download"></i><h3>Backup and restore</h3><p>Save a backup file to a folder you choose. After a reinstall, one tap on the first screen brings everything back, settings included.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:4"><i data-icon="repeat"></i><h3>Update checks</h3><p>Cadence tells you when a new version is out and downloads it on request. That check is the only thing the app ever asks the internet.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:5"><i data-icon="bell"></i><h3>Calm when you want it</h3><p>Turn Motion off and the glass stays still: no tilt, no spread, no bounce. Reduce transparency makes every surface solid.</p></article>
+    <p class="eyebrow">What it does instead</p>
+    <h2 id="h-does">Know the next thing. Do it. Move on.</h2>
+    <p class="lede">Everything due today is a beat: a habit to log or a task to finish. These four work right here, so try them.</p>
+
+    <div class="tiles">
+      <article class="tile cd-glass">
+        <h3>One thing next</h3>
+        <p>Today names a single beat. It is never a list.</p>
+        <div class="demo">
+          <div class="cd-progress"><b id="dCount">0/4<small>beats done</small></b></div>
+          <div class="cd-beats" id="dBar" aria-hidden="true"></div>
+          <div class="cd-nextup cd-glass cd-glass--raised" aria-live="polite">
+            <div class="cd-eyebrow">Next up</div>
+            <h3 id="dTitle">Glass of water</h3>
+            <p id="dLine">Right after waking</p>
+            <div class="cd-nextup__actions"><button type="button" class="cd-btn cd-btn--primary cd-press" id="dDone">Mark done</button></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile cd-glass">
+        <h3>Caught before it slips</h3>
+        <p>One button, keyboard up. A title alone is a complete entry, for a task, a habit or a note.</p>
+        <div class="demo">
+          <div class="cd-list" id="addList" aria-live="polite"><div class="cd-row cd-glass"><div class="cd-row__body"><div class="cd-row__title">Send invoice to Meera</div><div class="cd-row__sub">5:30 pm · 25 min · Work</div></div></div></div>
+          <form id="addForm" autocomplete="off">
+            <input id="addInput" placeholder="What needs doing?" aria-label="Task title" maxlength="40">
+            <button type="submit" class="cd-btn cd-btn--primary cd-press">Add task</button>
+          </form>
+        </div>
+      </article>
+
+      <article class="tile cd-glass">
+        <h3>Act first, undo after</h3>
+        <p>No “Are you sure?” boxes. Finishing and deleting are instant, and Undo stays for five seconds.</p>
+        <div class="demo">
+          <div class="cd-row cd-glass" id="uRow"><button type="button" class="cd-check cd-check--task" id="uCheck" aria-label="Book train tickets" aria-pressed="false"></button><div class="cd-row__body"><div class="cd-row__title">Book train tickets</div><div class="cd-row__sub">Today · 10 min · Home</div></div></div>
+          <div class="toastrow cd-glass cd-glass--raised" id="uToast" role="status" hidden><span>Book train tickets done</span><button type="button" class="cd-btn cd-btn--quiet" id="uUndo">Undo</button></div>
+        </div>
+      </article>
+
+      <article class="tile cd-glass">
+        <h3>Notes that stay yours</h3>
+        <p>Plain Markdown with headings, lists and to-dos. Type / for the menu, and export any note as a file.</p>
+        <div class="demo">
+          <div class="paper cd-glass cd-glass--raised"><b>Three lines</b>Walked after dinner. The air has turned cool.<span class="ok"><i></i><em>Order a gift for Aai</em></span><span><i></i>Water the tulsi</span></div>
+        </div>
+      </article>
     </div>
-    <figure class="quote rv">
-      <blockquote>Glass should show you the day, not get in front of it.</blockquote>
-    </figure>
   </div>
 </section>
 
-<!-- ================= PRIVACY ================= -->
-<section class="sec" id="privacy">
-  <div class="wrap">
-    <header class="sec__head">
-      <p class="cd-eyebrow rv">Yours, on your phone</p>
-      <h2 class="sec__title rv" style="--i:1">No account. No tracking. No audience.</h2>
-      <p class="sec__lede rv" style="--i:2">Cadence never asks who you are and never uploads anything. Its only request is an update check on GitHub, which sends nothing about you. Everything you write stays in a database on the device.</p>
-    </header>
-    <div class="facts">
-      <article class="fact cd-glass rv" data-spot style="--i:0"><i data-icon="database"></i><h3>Stored locally</h3><p>Habits, logs, tasks and notes live in a SQLite database on your phone. Settings sit beside them.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:1"><i data-icon="wifi-off"></i><h3>Works offline, always</h3><p>There is no sync, no sign-in and no server of ours. Aeroplane mode changes nothing.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:2"><i data-icon="file-text"></i><h3>Notes are plain Markdown</h3><p>Headings, lists, to-dos, quotes and code. Type <kbd>/</kbd> for the menu, or use the shortcuts you already know. Export any note as a <kbd>.md</kbd> file.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:3"><i data-icon="bell"></i><h3>One reminder a day</h3><p>A single daily nudge at the time you choose. Nothing else ever notifies you.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:4"><i data-icon="download"></i><h3>Take it with you</h3><p>Export your data whenever you like, or let Cadence keep a backup file in a folder you choose. It is yours, in a format you can read.</p></article>
-      <article class="fact cd-glass rv" data-spot style="--i:5"><i data-icon="eye"></i><h3>Built to be read</h3><p>Text holds at least 4.5:1 contrast in every palette. High contrast themes reach 7:1, and every state has a shape as well as a colour.</p></article>
+<!-- ================= FORGIVING STREAKS ================= -->
+<section class="sec" id="streaks" aria-labelledby="h-streaks">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Forgiving streaks</p>
+      <h2 id="h-streaks">A missed day is not a verdict.</h2>
+      <p class="lede">This is five weeks of one habit, counted by the app’s rules. Pick a mark, then press or drag across the days.</p>
+      <div class="counts">
+        <div><b id="streak">0</b><span>day streak</span></div>
+        <div><b id="kept">0</b><span id="of">active days</span></div>
+      </div>
+      <p class="say" id="say" aria-live="polite">Read 10 pages. Today is still open.</p>
+      <figure class="proof cd-glass">
+        <b>Missing one day made little difference. Missing often did.</b>
+        <span>A study of 96 people building a daily habit. <a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Lally and others, European Journal of Social Psychology, 2010</a>.</span>
+      </figure>
     </div>
-    <figure class="quote rv">
-      <blockquote>Your days are nobody's business but yours.</blockquote>
-    </figure>
+    <div class="board">
+      <div class="heads" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="dots" id="dots" role="group" aria-label="Five weeks of one habit. Choose a day to change it."></div>
+      <div class="brush" id="brush" role="group" aria-label="Mark days as">
+        <button type="button" data-b="d" aria-pressed="true"><i class="cd-dot cd-dot--done"></i>Done</button>
+        <button type="button" data-b="m" aria-pressed="false"><i class="cd-dot cd-dot--min"></i>Minimum</button>
+        <button type="button" data-b="r" aria-pressed="false"><i class="cd-dot cd-dot--rest"></i>Rest</button>
+        <button type="button" data-b="x" aria-pressed="false"><i class="cd-dot cd-dot--miss"></i>Missed</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= YOURS ================= -->
+<section class="sec" aria-labelledby="h-yours">
+  <i class="cd-glow cd-glow--3" style="left:20%;top:30%"></i>
+  <div class="wrap">
+    <p class="eyebrow">Yours to tune, yours to keep</p>
+    <h2 id="h-yours">Set the feel. Keep your data.</h2>
+    <p class="lede">The app comes in six palettes. Pick one and this page follows.</p>
+    <div class="pals" id="pals" role="group" aria-label="Colour palette">
+      <button type="button" class="cd-glass" data-p="meadow" aria-pressed="true"><i style="--c:#1d6a3a"></i>Meadow</button>
+      <button type="button" class="cd-glass" data-p="ultramarine" aria-pressed="false"><i style="--c:#2b3fd4"></i>Ultramarine</button>
+      <button type="button" class="cd-glass" data-p="dusk" aria-pressed="false"><i style="--c:#6431c2"></i>Dusk</button>
+      <button type="button" class="cd-glass" data-p="rose" aria-pressed="false"><i style="--c:#b0205a"></i>Rose</button>
+      <button type="button" class="cd-glass" data-p="lagoon" aria-pressed="false"><i style="--c:#0b6a74"></i>Lagoon</button>
+      <button type="button" class="cd-glass" data-p="graphite" aria-pressed="false"><i style="--c:#2a3140"></i>Graphite</button>
+    </div>
+    <dl class="facts">
+      <div><dt>Motion and haptics</dt><dd>Four levels each. Your phone’s reduce motion, transparency and contrast settings always win.</dd></div>
+      <div><dt>Light, dark, high contrast</dt><dd>Liquid glass over a flowing background, or over a photo of your own.</dd></div>
+      <div><dt>One reminder a day</dt><dd>At the time you choose. Rest days can cover your weekends.</dd></div>
+      <div><dt>Stored on your phone</dt><dd>No account and no sync. Aeroplane mode changes nothing.</dd></div>
+      <div><dt>Backup and restore</dt><dd>Save to a folder you choose. After a reinstall, one tap brings everything back.</dd></div>
+      <div><dt>Only an update check</dt><dd>Cadence asks whether there is a newer version, and downloads it only if you say so.</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ================= GET ================= -->
-<section class="sec sec--get" id="get">
+<section class="sec get" id="get" aria-labelledby="h-get">
+  <i class="cd-glow cd-glow--1" style="left:30%;top:10%"></i>
   <div class="wrap">
-    <div class="get rv">
-      <div class="get__stage" data-stage="get" aria-hidden="true"></div>
-      <div class="get__copy cd-glass cd-glass--raised">
-        <p class="cd-eyebrow">That's today</p>
-        <h2 class="sec__title">Start with the next beat.</h2>
-        <p class="sec__lede">Add one habit you can do in two minutes. Cadence will keep the count, and keep quiet about the rest.</p>
-        <div class="hero__cta">
-          <a class="cd-btn cd-btn--primary cd-press" id="storeBtn" href="#get" data-get>Download Cadence</a>
-          <a class="cd-btn cd-btn--glass cd-press" href="#top">Back to the top</a>
-        </div>
-        <p class="get__meta" data-version hidden></p>
-        <p class="get__meta">Open the downloaded file and allow installs from your browser when Android asks. Needs Android 12 or newer.</p>
-      </div>
-    </div>
+    <p class="eyebrow">That’s today</p>
+    <h2 id="h-get">Start with the next beat.</h2>
+    <p class="lede">Add one habit you can do in two minutes. Cadence keeps the count, and keeps quiet about the rest.</p>
+    <div class="cta"><a class="cd-btn cd-btn--primary cd-press big" href="https://github.com/yashraj-shitole/Cadence/releases/latest" target="_blank" rel="noopener">Download for Android</a></div>
+    <p class="meta" data-version hidden></p>
+    <p class="meta">Free · Android 12 or newer</p>
+    <ol class="steps">
+      <li class="cd-glass"><b>1</b>Download Cadence.apk from the latest release.</li>
+      <li class="cd-glass"><b>2</b>Open the file, and allow installs from your browser when Android asks.</li>
+      <li class="cd-glass"><b>3</b>Open Cadence. There is nothing to sign up for.</li>
+    </ol>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <a class="logo" href="#top"><img class="logo__mark" src="assets/icon.svg" width="32" height="32" alt=""><span>Cadence</span></a>
-    <p>Habits, tasks and notes that keep a steady beat.</p>
-    <nav aria-label="Footer"><a href="#principles">Why</a><a href="#screens">Screens</a><a href="#streaks">Streaks</a><a href="#feel">Feel</a><a href="#privacy">Privacy</a></nav>
-  </div>
+<footer class="wrap foot">
+  <a class="brand" href="#top"><img src="assets/icon.svg" width="30" height="30" alt="">Cadence</a>
+  <span>Habits, tasks and notes that keep a steady beat.</span>
+  <nav aria-label="Footer">
+    <a href="https://github.com/yashraj-shitole/Cadence/releases/latest" target="_blank" rel="noopener">Releases</a>
+    <a href="https://github.com/yashraj-shitole/Cadence" target="_blank" rel="noopener">Source</a>
+  </nav>
 </footer>
-
-<!-- Mobile navigation: the app's own tab bar. -->
-<nav class="mtab cd-tabbar cd-glass cd-glass--raised" aria-label="Sections" id="mtab">
-  <a class="cd-tab" href="#top" data-sec="top"><i data-icon="sun"></i><span>Today</span></a>
-  <a class="cd-tab" href="#screens" data-sec="screens"><i data-icon="phone"></i><span>Screens</span></a>
-  <a class="cd-add" href="#get" aria-label="Get Cadence"><i data-icon="plus"></i></a>
-  <a class="cd-tab" href="#streaks" data-sec="streaks"><i data-icon="repeat"></i><span>Streaks</span></a>
-  <a class="cd-tab" href="#feel" data-sec="feel"><i data-icon="sliders"></i><span>Feel</span></a>
-</nav>
-
-<!-- Look and performance sheet -->
-<div class="look" id="look" role="dialog" aria-modal="true" aria-label="Look and performance" hidden>
-  <div class="cd-scrim look__scrim" data-close></div>
-  <div class="look__sheet cd-sheet cd-glass cd-glass--raised">
-    <i class="cd-sheet__grab" aria-hidden="true"></i>
-    <div class="look__head"><h2>Look and performance</h2><button class="cd-iconbtn cd-press" type="button" data-close aria-label="Close"><i data-icon="x"></i></button></div>
-    <div><div class="look__label">Colour palette</div><div class="cd-palettes" data-palettes></div></div>
-    <div><div class="look__label">Theme</div><div class="cd-seg" data-seg="theme" data-n="3" data-i="2"><i class="cd-seg__thumb"></i><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button><button type="button" data-v="system">System</button></div></div>
-    <div><div class="look__label">Performance</div><div class="cd-seg" data-seg="perf" data-n="4" data-i="0"><i class="cd-seg__thumb"></i><button type="button" data-v="auto">Auto</button><button type="button" data-v="full">Full</button><button type="button" data-v="light">Light</button><button type="button" data-v="off">Essential</button></div>
-    <p class="cd-setting__sub look__note" id="lookNote"></p></div>
-  </div>
 </div>
-
-<div class="toasts" id="toasts" aria-live="polite"></div>
-</div>
-
-<script src="assets/app.js" defer></script>
-<script src="assets/lens.js" defer></script>
 </body>
 </html>
